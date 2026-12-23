@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2c4456">
+<title>التركي جروب</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="التركي جروب">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex">
+<script>window.H7API = "https://script.google.com/macros/s/AKfycby2d9218s3j3O1xMGjEBestvuE7rQ7Z1eR6cBBFy7yC8F_zzUwWsdM0ax-Dt9bUjyKh/exec";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* صفحة الموظف على الموبايل (2026-12-22): his balance, his requests, a new leave or permission. Same light look as the system (navy + red line). */
+:root{--bg:#eef1f4;--card:#fff;--card2:#f4f6f9;--line:#dfe3e8;--ink:#1d2533;--mute:#6b7380;--acc:#2c4456;--acc-d:#1d2e3d;--acc2:#8e2727;--ok:#1e6b34;--okb:#dcefe0;--bad:#9b1c1c;--badb:#f8dcdc;--wait:#8a5a00;--waitb:#fbefd2;--inb:#f6f8fa;--on:#fff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.6;min-height:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+/* login */
+.login{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.login .lg{background:#fff;border-radius:16px;padding:10px 16px;align-self:center;display:flex;box-shadow:0 6px 20px rgba(20,30,45,.08)}
+.login .lg img{height:54px}
+.login h1{text-align:center;font-size:21px;font-weight:800;margin-top:6px}
+.login p.sub{text-align:center;color:var(--mute);font-size:13.5px;margin-top:-8px}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld label{font-size:13px;font-weight:700;color:var(--mute)}
+.in{width:100%;background:var(--inb);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px;outline:none}
+.in:focus{border-color:var(--acc)}
+.in.pin{letter-spacing:.6em;text-align:center;font-size:22px;direction:ltr}
+.in.code{direction:ltr;text-align:center;font-size:20px}
+.btn{border:0;border-radius:12px;padding:13px 16px;font-weight:800;font-size:16px;background:var(--acc);color:var(--on);width:100%}
+.btn:active{background:var(--acc-d)}
+.btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{width:auto;padding:7px 12px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.55}
+.err{color:var(--bad);font-weight:700;font-size:13.5px;text-align:center;min-height:20px}
+.foot{color:var(--mute);font-size:12px;text-align:center;margin-top:10px}
+/* home */
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.hd .av{width:46px;height:46px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;flex:none}
+.hd b{display:block;font-size:17px;line-height:1.35}
+.hd small{color:var(--mute);font-size:12.5px}
+.hd .sp{flex:1}
+.ib{background:var(--card);border:1px solid var(--line);border-radius:11px;width:40px;height:40px;display:grid;place-items:center;color:var(--ink)}
+.ib svg{width:19px;height:19px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.balc{display:flex;align-items:center;gap:16px}
+.ring{width:116px;height:116px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.15}
+.ring .c b{font-size:30px;font-weight:800;color:var(--acc)}
+.hdbar{height:4px;background:linear-gradient(90deg,var(--acc) 0 70%,var(--acc2) 70%);position:fixed;top:0;left:0;right:0;z-index:5}
+.ring .c small{display:block;font-size:11.5px;color:var(--mute)}
+.stats{flex:1;display:grid;gap:6px}
+.stats div{display:flex;justify-content:space-between;font-size:13.5px;border-bottom:1px dashed var(--line);padding-bottom:4px}
+.stats div:last-child{border:0}
+.stats span{color:var(--mute)}
+.stats b{font-weight:800}
+.ttl{font-size:13px;font-weight:800;color:var(--mute);margin:0 4px 8px;display:flex;align-items:center;gap:8px}
+.ttl .sp{flex:1}
+.perm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.perm div{background:var(--card2);border-radius:12px;padding:10px 12px}
+.perm span{display:block;font-size:12px;color:var(--mute)}
+.perm b{font-size:19px;font-weight:800}
+.perm i{display:block;height:5px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.perm i em{display:block;height:100%;background:var(--acc);border-radius:4px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 16px}.acts .wide{grid-column:1/-1}
+.acts .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 10px}
+.acts .btn small{font-weight:600;font-size:11.5px;opacity:.8}
+.list{display:flex;flex-direction:column;gap:8px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.it .r1{display:flex;align-items:center;gap:8px}
+.it .r1 b{font-size:14.5px}
+.it .r1 .sp{flex:1}
+.it .no{font-size:11.5px;color:var(--mute);direction:ltr}
+.it .r2{font-size:13px;color:var(--mute);margin-top:3px}
+.it .why{font-size:12.5px;margin-top:5px;background:var(--badb);color:var(--bad);border-radius:8px;padding:4px 9px}
+.it .r3{margin-top:7px;display:flex;justify-content:flex-end}
+.pill{border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.pill.pending{background:var(--waitb);color:var(--wait)}
+.pill.approved{background:var(--okb);color:var(--ok)}
+.pill.rejected{background:var(--badb);color:var(--bad)}
+.pill.cancelled{background:var(--card2);color:var(--mute)}
+.empty{color:var(--mute);text-align:center;padding:18px;font-size:13.5px}
+/* sheet (new request) */
+.ov{position:fixed;inset:0;background:rgba(15,20,30,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sh{background:var(--card);border-radius:22px 22px 0 0;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:14px 16px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.sh .grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 10px}
+.sh h2{font-size:18px;font-weight:800;margin-bottom:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sh .fld{margin-bottom:11px}
+.sh .in{font-size:16px;padding:11px 12px}
+input[type=date].in,input[type=time].in{color-scheme:light;min-height:48px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card2);border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{border:0;background:none;border-radius:9px;padding:9px;font-weight:800;color:var(--mute)}
+.seg button.on{background:var(--acc);color:#fff}
+.calc{background:var(--card2);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+.calc b{color:var(--acc);font-size:17px}
+.card{box-shadow:0 1px 3px rgba(20,30,45,.05)}
+.it{box-shadow:0 1px 2px rgba(20,30,45,.04)}
+.calc small{display:block;color:var(--mute);font-size:12px}
+.warn{background:var(--waitb);color:var(--wait);border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:10px;line-height:1.8}
+.okm{background:var(--okb);color:var(--ok);border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:10px}
+.toast{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-weight:800;z-index:40;max-width:90vw;text-align:center;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+.busy{position:fixed;inset:0;background:rgba(255,255,255,.5);z-index:30;display:grid;place-items:center}
+.busy i{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.done{text-align:center;padding:10px 0 4px}
+.done .ck{width:64px;height:64px;border-radius:50%;background:var(--okb);color:var(--ok);display:grid;place-items:center;margin:0 auto 10px;font-size:34px;font-weight:800}
+.done b{display:block;font-size:18px}
+.done p{color:var(--mute);font-size:13.5px;margin:4px 0 14px}
+</style>
+</head>
+<body>
+<div class="hdbar"></div>
+<div class="wrap">
+
+<!-- sign in -->
+<section class="login" id="vLogin">
+  <span class="lg"><img src="logo.png" alt=""></span>
+  <h1>إجازاتي وأذوناتي</h1>
+  <p class="sub">التركي جروب للاستثمار والتطوير العقاري</p>
+  <div class="fld"><label for="lCode">الكود بتاعك</label><input class="in code num" id="lCode" inputmode="numeric" autocomplete="username" placeholder="مثلاً 12"></div>
+  <div class="fld"><label for="lPin">الرقم السري (4 أرقام)</label><input class="in pin num" id="lPin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" placeholder="••••"></div>
+  <div class="err" id="lErr"></div>
+  <button class="btn" id="lGo">دخول</button>
+  <p class="foot">الكود والرقم السري في الكارت اللي استلمته من الموارد البشرية • لو نسيته كلّمهم</p>
+</section>
+
+<!-- home -->
+<section id="vHome" class="hidden">
+  <div class="hd"><span class="av" id="hAv"></span><div><b id="hName"></b><small id="hJob"></small></div><span class="sp"></span>
+    <button class="ib" id="hRef" title="تحديث" aria-label="تحديث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></button>
+    <button class="ib" id="hMenu" title="القايمة" aria-label="القايمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  <div class="card"><div class="balc">
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e7edf2" stroke-width="12"/><circle id="rArc" cx="60" cy="60" r="52" fill="none" stroke="#2c4456" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>
+      <div class="c"><div><b class="num" id="bLeft">0</b><small>يوم باقي</small></div></div></div>
+    <div class="stats"><div><span>رصيد السنة</span><b class="num" id="bOpen"></b></div><div><span>اتخصم</span><b class="num" id="bUsed"></b></div><div><span>مستني الموافقة</span><b class="num" id="bPend"></b></div></div>
+  </div></div>
+  <div class="ttl">أذونات <span id="pMon"></span></div>
+  <div class="card perm"><div><span>عدد الأذونات</span><b class="num" id="pN"></b><i><em id="pNb"></em></i></div><div><span>الساعات</span><b class="num" id="pH"></b><i><em id="pHb"></em></i></div></div>
+  <div class="warn hidden" id="early" style="text-align:center;font-weight:700">الطلبات بتبدأ يوم 1/1/2027 • لحد كده تقدر تدخل وتشوف رصيدك</div>
+  <div class="acts"><button class="btn" id="aLeave">طلب إجازة<small>سنوية</small></button><button class="btn ghost" id="aPerm">طلب إذن<small>تأخير أو انصراف</small></button><button class="btn ghost wide" id="aMis">طلب مأمورية<small>شغل بره المكتب: موقع، عميل، بنك…</small></button></div>
+  <div class="ttl">طلباتي<span class="sp"></span><span id="lCnt"></span></div>
+  <div class="list" id="lList"></div>
+</section>
+</div>
+
+<!-- new request / menu -->
+<div class="ov hidden" id="ov"><div class="sh" id="sh"></div></div>
+<div class="busy hidden" id="busy"><i></i></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+const DAYN = ["الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"];
+const KIND = { annual: "إجازة سنوية", summer: "إجازة مصيف", late: "إذن تأخير", early: "إذن انصراف", mission: "مأمورية" };
+const STT = { pending: "مستني الموافقة", approved: "اتوافق عليه", rejected: "اترفض", cancelled: "ملغي" };
+const ERR = { place: "اكتب جهة المأمورية (رايح فين)", login: "الكود أو الرقم السري مش مظبوط", locked: "جربت كتير غلط • استنى ربع ساعة وجرّب تاني", out: "ادخل تاني بالكود والرقم السري",
+  days: "الأيام اللي اخترتها كلها إجازات (جمعة أو إجازة مجمعة)", date: "التاريخ مش مظبوط", time: "الوقت مش مظبوط (من لازم يبقى قبل إلى)",
+  done: "الطلب ده اتردّ عليه خلاص ومينفعش تلغيه", oldpin: "الرقم السري القديم مش مظبوط", pin4: "الرقم السري الجديد لازم يبقى 4 أرقام",
+  net: "مفيش نت أو الصفحة مش متوصلة • جرّب تاني", early: "الطلبات بتبدأ يوم 1/1/2027", missing: "الطلب ده مش موجود", action: "الصفحة محتاجة تتحدث" };
+const nf = v => { v = Math.round((+v || 0) * 100) / 100; return String(v); };
+const dayW = n => { n = +n || 0; return n === 1 ? "يوم" : n === 2 ? "يومين" : (n >= 3 && n <= 10 ? nf(n) + " أيام" : nf(n) + " يوم"); };
+const hrW = h => { h = +h || 0; const H = Math.floor(h), M = Math.round((h - H) * 60); return (H ? (H === 1 ? "ساعة" : H === 2 ? "ساعتين" : H <= 10 ? H + " ساعات" : H + " ساعة") : "") + (H && M ? " و" : "") + (M ? M + " دقيقة" : "") || "0"; };
+const fmtD = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? `${m[3]}/${m[2]}/${m[1]}` : (s || ""); };
+const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const pd = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+const today = () => iso(new Date());
+const digits = s => String(s || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).trim();
+const TK = "h7-token";
+const tok = { get: () => { try { return localStorage.getItem(TK) || ""; } catch (e) { return ""; } }, set: v => { try { v ? localStorage.setItem(TK, v) : localStorage.removeItem(TK); } catch (e) {} } };
+
+/* the sheet: google.script.run on the real link; inside the system's preview, the system passes it on */
+function call(q) {
+  return new Promise(ok => {
+    const done = j => ok(j && typeof j === "object" ? j : { ok: false, err: "net" });
+    try {
+      if (window.H7API) return fetch(window.H7API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({}, q, { a: "emp" })), redirect: "follow" })
+        .then(r => r.json()).then(done, () => done({ ok: false, err: "net" }));
+      if (window.google && google.script && google.script.run) return google.script.run.withSuccessHandler(done).withFailureHandler(() => done({ ok: false, err: "net" })).empApi(q);
+      if (window.parent !== window && typeof window.parent.h7mob === "function") return window.parent.h7mob(q).then(done, () => done({ ok: false, err: "net" }));
+    } catch (e) {}
+    done({ ok: false, err: "net" });
+  });
+}
+let busyN = 0;
+async function run(q) { busyN++; $("busy").classList.remove("hidden"); try { return await call(q); } finally { if (!--busyN) $("busy").classList.add("hidden"); } }
+function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2600); }
+
+/* ---------- sign in ---------- */
+async function login() {
+  const code = digits($("lCode").value), pin = digits($("lPin").value); $("lErr").textContent = "";
+  if (!code) return $("lErr").textContent = "اكتب الكود";
+  if (!pin) return $("lErr").textContent = "اكتب الرقم السري";
+  $("lGo").disabled = true;
+  const j = await run({ x: "login", code, pin }); $("lGo").disabled = false;
+  if (!j.ok) return $("lErr").textContent = ERR[j.err] || ERR.net;
+  tok.set(j.t); $("lPin").value = ""; load();
+}
+$("lGo").onclick = login; $("lPin").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+$("lCode").addEventListener("keydown", e => { if (e.key === "Enter") $("lPin").focus(); });
+function out(msg) { tok.set(""); D = null; $("vHome").classList.add("hidden"); $("vLogin").classList.remove("hidden"); closeSh(); $("lErr").textContent = msg || ""; }
+
+/* ---------- home ---------- */
+let D = null;
+const active = m => m.status !== "cancelled" && m.status !== "rejected";
+const openOf = () => D.me.open !== "" && D.me.open != null && isFinite(+D.me.open) ? +D.me.open : +D.set.annual;
+function bal(L) { L = L || D.list; const lv = L.filter(m => m.kind === "annual" || m.kind === "summer");
+  const used = lv.filter(m => m.status === "approved").reduce((s, m) => s + (+m.days || 0), 0), pend = lv.filter(m => m.status === "pending").reduce((s, m) => s + (+m.days || 0), 0), open = openOf();
+  return { open, used, pend, left: open - used }; }
+function permOf(ym) { const L = D.list.filter(m => (m.kind === "late" || m.kind === "early") && active(m) && String(m.from).slice(0, 7) === ym); return { n: L.length, h: L.reduce((s, m) => s + (+m.hours || 0), 0) }; }
+const leaveOf = ym => D.list.filter(m => m.kind === "annual" && active(m) && String(m.from).slice(0, 7) === ym).reduce((s, m) => s + (+m.days || 0), 0);
+async function load() {
+  if (!tok.get()) return out();
+  const j = await run({ x: "me", t: tok.get() });
+  if (!j.ok) { if (j.err === "out") return out(ERR.out); toast(ERR[j.err] || ERR.net); if (!D) return out(ERR[j.err] || ERR.net); return; }
+  D = j; draw();
+}
+function draw() {
+  $("vLogin").classList.add("hidden"); $("vHome").classList.remove("hidden");
+  $("hAv").textContent = (D.me.name || "?").trim().charAt(0); $("hName").textContent = D.me.name; $("hJob").textContent = [D.me.job, D.me.dept, "كود " + D.me.code].filter(Boolean).join(" • ");
+  const b = bal(); $("bLeft").textContent = nf(b.left); $("bOpen").textContent = nf(b.open); $("bUsed").textContent = nf(b.used); $("bPend").textContent = nf(b.pend);
+  $("rArc").style.strokeDashoffset = String(326.7 * (1 - Math.max(0, Math.min(1, b.open ? b.left / b.open : 0))));
+  const early = !!(D.start && (D.today || today()) < D.start); $("early").classList.toggle("hidden", !early); $("aLeave").disabled = $("aPerm").disabled = $("aMis").disabled = early;
+  const ym = today().slice(0, 7), p = permOf(ym);
+  $("pMon").textContent = MONTHS[+ym.slice(5) - 1] + " " + ym.slice(0, 4);
+  $("pN").textContent = `${p.n} من ${D.set.permMax}`; $("pH").textContent = `${hrW(p.h)} من ${hrW(D.set.permHours)}`;
+  $("pNb").style.width = Math.min(100, p.n / (+D.set.permMax || 1) * 100) + "%"; $("pHb").style.width = Math.min(100, p.h / (+D.set.permHours || 1) * 100) + "%";
+  const L = D.list.slice().sort((a, z) => String(z.at || "").localeCompare(String(a.at || "")) || String(z.from).localeCompare(String(a.from)));
+  $("lCnt").textContent = L.length ? L.length + " طلب" : "";
+  $("lList").innerHTML = L.map(m => `<div class="it"><div class="r1"><b>${KIND[m.kind] || m.kind}</b><span class="no">${esc(m.no)}</span><span class="sp"></span><span class="pill ${m.status}">${STT[m.status] || m.status}</span></div>
+    <div class="r2">${m.kind === "mission" ? `${fmtD(m.from)}${m.to && m.to !== m.from ? " ← " + fmtD(m.to) : ""} • ${esc(m.place || "")}${m.t1 ? ` • ${esc(m.t1)}–${esc(m.t2 || "")}` : ""}` : m.kind === "late" || m.kind === "early" ? `${fmtD(m.from)} • من ${esc(m.t1)} لـ ${esc(m.t2)} (${hrW(m.hours)})` : `${fmtD(m.from)}${m.to && m.to !== m.from ? " ← " + fmtD(m.to) : ""} • ${dayW(m.days)}`}${m.note ? `<br>${esc(m.note)}` : ""}</div>
+    ${m.why && m.status !== "pending" ? `<div class="why">${m.status === "rejected" ? "سبب الرفض" : "السبب"}: ${esc(m.why)}</div>` : ""}
+    ${m.status === "pending" && m.mob ? `<div class="r3"><button class="btn ghost sm" data-cx="${esc(m.id)}">إلغاء الطلب</button></div>` : ""}</div>`).join("")
+    || `<div class="empty">لسه معملتش أي طلب • لما تطلب إجازة أو إذن أو مأمورية هتلاقيه هنا وحالته</div>`;
+}
+$("hRef").onclick = load;
+$("lList").onclick = async e => { const b = e.target.closest("[data-cx]"); if (!b) return;
+  if (!confirmSh("تلغي الطلب ده؟", "الطلب هيتلغي ومش هيروح للموارد البشرية.", "إلغاء الطلب", async () => {
+    const j = await run({ x: "cancel", t: tok.get(), id: b.dataset.cx }); if (!j.ok) return j.err === "out" ? out(ERR.out) : toast(ERR[j.err] || ERR.net);
+    closeSh(); toast("الطلب اتلغى"); load(); })) return; };
+
+/* ---------- bottom sheet ---------- */
+function openSh(html) { $("sh").innerHTML = `<div class="grab"></div>` + html; $("ov").classList.remove("hidden"); }
+function closeSh() { $("ov").classList.add("hidden"); $("sh").innerHTML = ""; }
+$("ov").addEventListener("click", e => { if (e.target === $("ov")) closeSh(); });
+function confirmSh(title, text, ok, fn) { openSh(`<h2>${esc(title)}</h2><p style="color:var(--mute);margin-bottom:14px">${esc(text)}</p><div class="g2"><button class="btn ghost" id="cNo">رجوع</button><button class="btn" id="cOk">${esc(ok)}</button></div>`);
+  $("cNo").onclick = closeSh; $("cOk").onclick = fn; return true; }
+$("hMenu").onclick = () => { openSh(`<h2>${esc(D.me.name)}</h2><div style="display:grid;gap:10px"><button class="btn ghost" id="mPin">تغيير الرقم السري</button><button class="btn ghost" id="mOut">خروج من الموبايل ده</button><button class="btn ghost" id="mBack">رجوع</button></div>`);
+  $("mBack").onclick = closeSh; $("mOut").onclick = () => out("");
+  $("mPin").onclick = () => { openSh(`<h2>تغيير الرقم السري</h2><div class="fld"><label>الرقم السري الحالي</label><input class="in pin num" id="pOld" type="password" inputmode="numeric" maxlength="8"></div>
+      <div class="fld"><label>الرقم الجديد (4 أرقام)</label><input class="in pin num" id="pNew" type="password" inputmode="numeric" maxlength="4"></div><div class="fld"><label>اكتبه تاني</label><input class="in pin num" id="pNew2" type="password" inputmode="numeric" maxlength="4"></div>
+      <div class="err" id="pErr"></div><div class="g2"><button class="btn ghost" id="pNo">رجوع</button><button class="btn" id="pOk">حفظ</button></div>`);
+    $("pNo").onclick = closeSh;
+    $("pOk").onclick = async () => { const o = digits($("pOld").value), n = digits($("pNew").value);
+      if (!/^\d{4}$/.test(n)) return $("pErr").textContent = ERR.pin4; if (n !== digits($("pNew2").value)) return $("pErr").textContent = "الرقمين الجداد مش زي بعض";
+      const j = await run({ x: "pin", t: tok.get(), old: o, nw: n }); if (!j.ok) return j.err === "out" ? out(ERR.out) : $("pErr").textContent = ERR[j.err] || ERR.net;
+      tok.set(j.t); closeSh(); toast("الرقم السري اتغيّر ✓"); }; };
+};
+
+/* ---------- a new leave ---------- */
+function collSet() { const s = {}; (D.coll || []).forEach(c => { for (let d = pd(c.from); d && d <= pd(c.to || c.from); d.setDate(d.getDate() + 1)) s[iso(d)] = c.name || "إجازة مجمعة"; }); return s; }
+function countDays(a, b) { const A = pd(a), B = pd(b || a); if (!A || !B || B < A) return { n: 0, skip: [] }; const C = collSet(), off = (D.set.off || [5]).map(Number); let n = 0; const skip = [];
+  for (let d = new Date(A); d <= B; d.setDate(d.getDate() + 1)) { if (off.includes(d.getDay())) { skip.push(DAYN[d.getDay()]); continue; } if (C[iso(d)]) { skip.push(C[iso(d)]); continue; } n++; } return { n, skip }; }
+$("aLeave").onclick = () => {
+  openSh(`<h2>طلب إجازة سنوية</h2><div class="g2"><div class="fld"><label>من يوم</label><input class="in" type="date" id="nFrom" value="${today()}"></div><div class="fld"><label>لحد يوم</label><input class="in" type="date" id="nTo" value="${today()}"></div></div>
+    <div class="calc" id="nCalc"></div><div id="nRules"></div><div class="fld"><label>ملاحظة (اختياري)</label><input class="in" id="nNote" placeholder="مثلاً: سفر / ظرف عائلي"></div>
+    <div class="err" id="nErr"></div><div class="g2"><button class="btn ghost" id="nNo">رجوع</button><button class="btn" id="nOk">ابعت الطلب</button></div>`);
+  const calc = () => { if ($("nTo").value < $("nFrom").value) $("nTo").value = $("nFrom").value; const c = countDays($("nFrom").value, $("nTo").value), sk = {}; c.skip.forEach(s => sk[s] = (sk[s] || 0) + 1);
+    $("nCalc").innerHTML = `المدة: <b>${dayW(c.n)}</b>${Object.keys(sk).length ? `<small>مش محسوب: ${Object.keys(sk).map(s => esc(s) + (sk[s] > 1 ? " ×" + sk[s] : "")).join("، ")}</small>` : ""}`;
+    const b = bal(), out = [], ym = $("nFrom").value.slice(0, 7), ml = leaveOf(ym);
+    if (c.n > b.left - b.pend) out.push(`رصيدك ${nf(b.left)} يوم${b.pend ? ` (منهم ${nf(b.pend)} في طلبات مستنية)` : ""} والطلب ${dayW(c.n)}`);
+    if (ml + c.n > +D.set.perMonth) out.push(`المسموح ${dayW(D.set.perMonth)} في الشهر${ml ? ` وانت طالب ${dayW(ml)} قبل كده في نفس الشهر` : ""}`);
+    $("nRules").innerHTML = !c.n ? "" : out.length ? `<div class="warn">⚠️ ${out.map(esc).join("<br>⚠️ ")}<br>تقدر تبعت الطلب عادي، بس هيحتاج موافقة استثنائية من الإدارة.</div>` : `<div class="okm">✓ الطلب جوه القواعد • هيفضل لك ${nf(b.left - b.pend - c.n)} يوم بعد الموافقة</div>`;
+    return c; };
+  ["nFrom", "nTo"].forEach(i => $(i).addEventListener("input", calc)); calc();
+  $("nNo").onclick = closeSh;
+  $("nOk").onclick = async () => { const c = calc(); $("nErr").textContent = ""; if (!$("nFrom").value) return $("nErr").textContent = "اختار أول يوم"; if (!c.n) return $("nErr").textContent = ERR.days;
+    send({ kind: "annual", from: $("nFrom").value, to: $("nTo").value, note: $("nNote").value.trim() }, $("nErr")); };
+};
+/* ---------- a new permission ---------- */
+$("aPerm").onclick = () => {
+  let k = "late";
+  openSh(`<h2>طلب إذن</h2><div class="seg" id="qK"><button data-k="late" class="on">تأخير (أول اليوم)</button><button data-k="early">انصراف (آخر اليوم)</button></div>
+    <div class="fld"><label>اليوم</label><input class="in" type="date" id="qD" value="${today()}"></div>
+    <div class="g2"><div class="fld"><label>من الساعة</label><input class="in" type="time" id="qT1" value="09:00"></div><div class="fld"><label>لحد الساعة</label><input class="in" type="time" id="qT2" value="10:00"></div></div>
+    <div class="calc" id="qCalc"></div><div id="qRules"></div><div class="fld"><label>السبب (اختياري)</label><input class="in" id="qNote"></div>
+    <div class="err" id="qErr"></div><div class="g2"><button class="btn ghost" id="qNo">رجوع</button><button class="btn" id="qOk">ابعت الطلب</button></div>`);
+  const hrs = () => { const p = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; }, a = p($("qT1").value), b = p($("qT2").value); return a == null || b == null || b <= a ? 0 : Math.round((b - a) / 15) / 4; };
+  const calc = () => { const h = hrs(), ym = ($("qD").value || today()).slice(0, 7), p = permOf(ym), out = [];
+    $("qCalc").innerHTML = h ? `المدة: <b>${hrW(h)}</b>` : `<small>اختار من الساعة ولحد الساعة</small>`;
+    if (p.n + 1 > +D.set.permMax) out.push(`ده الإذن رقم ${p.n + 1} في الشهر (المسموح ${D.set.permMax})`);
+    if (h && p.h + h > +D.set.permHours) out.push(`ساعات الأذونات في الشهر هتبقى ${hrW(p.h + h)} (المسموح ${hrW(D.set.permHours)})`);
+    $("qRules").innerHTML = !h ? "" : out.length ? `<div class="warn">⚠️ ${out.map(esc).join("<br>⚠️ ")}<br>تقدر تبعت الطلب عادي، بس هيحتاج موافقة استثنائية من الإدارة.</div>` : `<div class="okm">✓ الطلب جوه القواعد</div>`;
+    return h; };
+  $("qK").onclick = e => { const b = e.target.closest("button"); if (!b) return; k = b.dataset.k; [...$("qK").children].forEach(x => x.classList.toggle("on", x === b));
+    if (k === "early") { $("qT1").value = "16:00"; $("qT2").value = "17:00"; } else { $("qT1").value = "09:00"; $("qT2").value = "10:00"; } calc(); };
+  ["qD", "qT1", "qT2"].forEach(i => $(i).addEventListener("input", calc)); calc();
+  $("qNo").onclick = closeSh;
+  $("qOk").onclick = () => { $("qErr").textContent = ""; if (!$("qD").value) return $("qErr").textContent = "اختار اليوم"; if (!calc()) return $("qErr").textContent = ERR.time;
+    send({ kind: k, from: $("qD").value, to: $("qD").value, t1: $("qT1").value, t2: $("qT2").value, note: $("qNote").value.trim() }, $("qErr")); };
+};
+/* ---------- a new mission (2026-12-23) ---------- */
+$("aMis").onclick = () => {
+  openSh(`<h2>طلب مأمورية</h2><div class="g2"><div class="fld"><label>من يوم</label><input class="in" type="date" id="mFrom" value="${today()}"></div><div class="fld"><label>لحد يوم</label><input class="in" type="date" id="mTo" value="${today()}"></div></div>
+    <div class="fld"><label>جهة المأمورية (رايح فين)</label><input class="in" id="mPlace" placeholder="مثلاً: موقع بورتو جولف / البنك / عميل"></div>
+    <div class="g2"><div class="fld"><label>من الساعة (اختياري)</label><input class="in" type="time" id="mT1"></div><div class="fld"><label>لحد الساعة (اختياري)</label><input class="in" type="time" id="mT2"></div></div>
+    <div class="fld"><label>هتروح إزاي</label><div class="seg" id="mHow" style="grid-template-columns:repeat(3,1fr);margin-bottom:0"><button data-h="عربية الشركة">عربية الشركة</button><button data-h="عربيته الخاصة">عربيتي</button><button data-h="مواصلات">مواصلات</button></div></div>
+    <div class="fld"><label>الغرض (اختياري)</label><input class="in" id="mNote" placeholder="مثلاً: معاينة وحدة مع عميل"></div>
+    <div class="err" id="mErr"></div><div class="g2"><button class="btn ghost" id="mNo">رجوع</button><button class="btn" id="mOk">ابعت الطلب</button></div>`);
+  let how = "";
+  $("mHow").onclick = e => { const b = e.target.closest("button"); if (!b) return; how = how === b.dataset.h ? "" : b.dataset.h; [...$("mHow").children].forEach(x => x.classList.toggle("on", x.dataset.h === how)); };
+  $("mFrom").addEventListener("input", () => { if ($("mTo").value < $("mFrom").value) $("mTo").value = $("mFrom").value; });
+  $("mNo").onclick = closeSh;
+  $("mOk").onclick = () => { $("mErr").textContent = ""; const f = $("mFrom").value, t = $("mTo").value || f, a = $("mT1").value, b = $("mT2").value;
+    if (!f) return $("mErr").textContent = "اختار اليوم"; if (t < f) return $("mErr").textContent = ERR.date || "التاريخ مش مظبوط";
+    if (!$("mPlace").value.trim()) return $("mErr").textContent = ERR.place; if (a && b && b <= a) return $("mErr").textContent = ERR.time;
+    send({ kind: "mission", from: f, to: t, t1: a, t2: b, place: $("mPlace").value.trim(), how, note: $("mNote").value.trim() }, $("mErr")); };
+};
+async function send(item, errEl) {
+  const j = await run({ x: "req", t: tok.get(), item });
+  if (!j.ok) { if (j.err === "out") return out(ERR.out); errEl.textContent = ERR[j.err] || ERR.net; return; }
+  openSh(`<div class="done"><div class="ck">✓</div><b>طلبك اتبعت</b><p>رقمه <span class="num" dir="ltr">${esc(j.no)}</span> • الموارد البشرية هترد عليه وهتلاقي الرد هنا في «طلباتي»</p><button class="btn" id="dOk">تمام</button></div>`);
+  $("dOk").onclick = closeSh; load();
+}
+load();
+</script>
+</body>
+</html>
