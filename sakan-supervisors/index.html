@@ -276,11 +276,13 @@ function home(){
   $('app').innerHTML=`<section class="hero"><h2>${td.length?'راجعت '+td.length+' وحدة النهارده':'يلا نبدأ المراجعة'}</h2><div>${dstr(Date.now())} · ${work.length} وحدة شغالة</div>
    <div class="bar"><i style="width:${work.length?Math.min(100,Math.round(td.length/work.length*100)):0}%"></i></div>
    <div class="k"><div><b>${td.length}</b><span>اتراجعت النهارده</span></div><div><b>${Math.max(0,work.length-work.filter(reviewedToday).length)}</b><span>فاضل</span></div><div><b>${bad.length}</b><span>فيها مشاكل</span></div></div></section>
-  ${ciBox()}<input class="search" id="q" type="search" inputmode="search" placeholder="رقم الوحدة أو اسم العميل…" value="${esc(F.q)}" aria-label="بحث">
+  <section class="box" style="padding:10px 14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>داخل باسم <b>${esc(WHO||(ROLE==='mgr'?'المدير':'—'))}</b> · ${all.length} وحدة</span><button class="lnk" id="swU">خروج / دخول باسم تاني</button></div></section>
+${ciBox()}<input class="search" id="q" type="search" inputmode="search" placeholder="رقم الوحدة أو اسم العميل…" value="${esc(F.q)}" aria-label="بحث">
   <div class="chips">${FILTERS.map(([k,l])=>`<button class="chip ${F.f===k?'on':''}" data-f="${k}">${l}</button>`).join('')}</div>
   <div class="sel3"><select id="fs" aria-label="المشرف">${opts(uniq(all.map(u=>eff(u).s)),F.s,'كل المشرفين')}</select><select id="fk" aria-label="المقاول">${opts(uniq(all.map(u=>eff(u).k)),F.k,'كل المقاولين')}</select><select id="fb" aria-label="العمارة">${opts(uniq(all.map(u=>u.b)),F.b,'كل العماير')}</select></div>
   <div id="list">${list(groups,L)}</div>`;
   dock(`<button class="btn alt" id="dAdd">+ وحدة جديدة</button><button class="btn" id="dRep">التقارير</button>${ROLE==='mgr'||ROLE==='lead'?'<button class="btn" id="dMgr">المتابعة</button>':''}`);
+  $('swU').onclick=()=>{const n=pending.size+pendX.size+PH_Q.length+CI.length;ask(n?'فيه '+n+' حاجة لسه ما اترفعتش على الشيت. لو خرجت دلوقتي هتضيع. شغّل النت واستنى لحد ما تبقى «✓ على الشيت». تخرج برضه؟':'تخرج من حساب '+esc(WHO||'')+'؟ هتكتب رقم سري تاني.',()=>{try{[LS+'-units',LS,LS+'-q','sakan-sup-ci'].forEach(k=>localStorage.removeItem(k))}catch(e){}R={};EXTRA={};pending=new Set();pendX=new Set();PH_Q=[];CI=[];GKEY='';UNITS=[];WHO='';ROLE='';MG.d=null;lock()})};
   $('dAdd').onclick=()=>go('add');$('dRep').onclick=()=>go('reports');if($('dMgr'))$('dMgr').onclick=()=>go('mgr');if($('ci'))$('ci').onclick=checkin;
   $('q').oninput=e=>{F.q=e.target.value;$('list').innerHTML=list(grp(filtered()),filtered());bindList();hot()};
   document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F.f=b.dataset.f;home();hot()});
