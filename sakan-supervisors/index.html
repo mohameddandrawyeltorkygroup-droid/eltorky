@@ -415,6 +415,8 @@ async function supRep(name,[f,t,lbl],withPh,pr){toast('بيجيب شغل '+name+
   ${stuck.length?`<h2>وحدات واقفة (محدش كتب فيها من 3 أيام أو أكتر)</h2><p>${stuck.map(u=>esc(u.u)).join('، ')}</p>`:''}
   <h2>تفاصيل كل وحدة</h2>${us.map(u=>unitHTML(u,withPh?phs:null)).join('')}</body></html>`;
   if(pr)return printIt(html);await save('تقرير-'+name+'-'+today()+'.html',html,'text/html')}
+/* WhatsApp: on a computer open the WhatsApp app directly (message ready, user presses Send) */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');if(!a||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent))return;e.preventDefault();const u=new URL(a.href);const ph=u.pathname.replace(/\D/g,''),tx=u.searchParams.get('text')||'';location.href='whatsapp://send?phone='+ph+(tx?'&text='+encodeURIComponent(tx):'')},true);
 /* ---------- reports ---------- */
 function unitText(u){const x=r(u.id),e=eff(u);const L=[];
   L.push(`*وحدة ${u.u}* — ${bName(u.b)} — ${u.a} م²`);L.push(`العميل: ${e.c||'—'}`);L.push(`المشرف: ${e.s||'—'} | المقاول: ${e.k||'—'}`);
