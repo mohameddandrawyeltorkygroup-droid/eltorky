@@ -183,6 +183,7 @@ function curStage(u){const L=SI(u);const c=L.filter(i=>stOf(u,i)==='cur').map(i=
   if(c.length)return c.join(' + ');let last=-1;L.forEach(i=>{if(stOf(u,i)==='done')last=i});return last<0?(u.sg||'لسه ما بدأتش'):(L.every(i=>stOf(u,i)==='done')?'خلصت كلها':'بعد '+STAGES[last])}
 const issues=u=>{const x=R[u.id];if(!x)return 0;return x.cm.filter(c=>c.k!=='note'&&!c.fix).length+SI(u).filter(i=>x.stg[i]==='bad').length};
 const reviewedToday=u=>{const x=R[u.id];return x&&x.rv&&dayOf(x.rv)===today()};
+const updToday=u=>{const x=R[u.id];return !!(x&&((x.rv&&dayOf(x.rv)===today())||(x.t&&dayOf(x.t)===today())))};
 const touched=u=>{const x=R[u.id];return x&&(x.rv||x.t)};
 
 /* ---------- sync ---------- */
@@ -259,23 +260,23 @@ $('back').onclick=()=>{if(V.v==='unit'&&MG.from){MG.from=0;go('mgr')}else go('ho
 function render(){if(V.v==='mgr'&&(ROLE==='mgr'||ROLE==='lead'))return mgr();if(V.v==='unit'&&U(V.id))return unit();if(V.v==='reports')return reports();if(V.v==='add')return addUnit();home()}
 
 /* ---------- home ---------- */
-const FILTERS=[['work','الشغالة'],['notyet','لسه ما اتراجعتش'],['today','اتراجعت النهارده'],['bad','فيها مشاكل'],['all','كل الوحدات'],['deliv','المسلّمة']];
+const FILTERS=[['work','الشغالة'],['notyet','لسه ما اتحدّثتش'],['today','اتحدّثت النهارده'],['bad','فيها مشاكل'],['all','كل الوحدات'],['deliv','المسلّمة']];
 function bName(b){return b==='فيلا'?'الفيلات':'عمارة '+b}
 function filtered(){const q=F.q.trim();const L=allUnits().filter(u=>{const e=eff(u);
   if(q){const h=(u.u+' '+u.id+' '+e.c+' '+e.p+' '+e.s+' '+e.k).toLowerCase();if(!h.includes(q.toLowerCase()))return false}
   if(F.s&&e.s!==F.s)return false;if(F.k&&e.k!==F.k)return false;if(F.b&&u.b!==F.b)return false;
   if(q)return true;
-  switch(F.f){case'work':return !u.dl;case'notyet':return !u.dl&&!reviewedToday(u);case'today':return reviewedToday(u);case'bad':return issues(u)>0;case'deliv':return u.dl;default:return true}});
+  switch(F.f){case'work':return !u.dl;case'notyet':return !u.dl&&!updToday(u);case'today':return updToday(u);case'bad':return issues(u)>0;case'deliv':return u.dl;default:return true}});
   return L.sort((a,b)=>(a.b+'').localeCompare(b.b+'','ar',{numeric:true})||(a.u+'').localeCompare(b.u+'','ar',{numeric:true}))}
 function opts(list,cur,lab){return `<option value="">${lab}</option>`+list.map(x=>`<option ${x===cur?'selected':''}>${esc(x)}</option>`).join('')}
 const uniq=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y,'ar',{numeric:true}));
 function home(){
   $('back').hidden=true;$('ttl').innerHTML=(ROLE==='mgr'||ROLE==='lead'?'متابعة المشرفين':'وحداتي')+'<small>'+esc(WHO||'سكن')+' · سكن</small>';
-  const all=allUnits(),work=all.filter(u=>!u.dl),td=all.filter(reviewedToday),bad=all.filter(u=>issues(u)>0);
+  const all=allUnits(),work=all.filter(u=>!u.dl),td=all.filter(updToday),bad=all.filter(u=>issues(u)>0);
   const L=filtered();const groups={};L.forEach(u=>(groups[u.b]=groups[u.b]||[]).push(u));
-  $('app').innerHTML=`<section class="hero"><h2>${td.length?'راجعت '+td.length+' وحدة النهارده':'يلا نبدأ المراجعة'}</h2><div>${dstr(Date.now())} · ${work.length} وحدة شغالة</div>
+  $('app').innerHTML=`<section class="hero"><h2>${td.length?'اتحدّث '+td.length+' وحدة النهارده':'يلا نبدأ'}</h2><div>${dstr(Date.now())} · ${work.length} وحدة شغالة</div>
    <div class="bar"><i style="width:${work.length?Math.min(100,Math.round(td.length/work.length*100)):0}%"></i></div>
-   <div class="k"><div><b>${td.length}</b><span>اتراجعت النهارده</span></div><div><b>${Math.max(0,work.length-work.filter(reviewedToday).length)}</b><span>فاضل</span></div><div><b>${bad.length}</b><span>فيها مشاكل</span></div></div></section>
+   <div class="k"><div><b>${td.length}</b><span>اتحدّثت النهارده</span></div><div><b>${Math.max(0,work.length-work.filter(updToday).length)}</b><span>فاضل</span></div><div><b>${bad.length}</b><span>فيها مشاكل</span></div></div></section>
   <section class="box" style="padding:10px 14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>داخل باسم <b>${esc(WHO||(ROLE==='mgr'?'المدير':'—'))}</b> · ${all.length} وحدة</span><button class="lnk" id="swU">خروج / دخول باسم تاني</button></div></section>
 ${ciBox()}<input class="search" id="q" type="search" inputmode="search" placeholder="رقم الوحدة أو اسم العميل…" value="${esc(F.q)}" aria-label="بحث">
   <div class="chips">${FILTERS.map(([k,l])=>`<button class="chip ${F.f===k?'on':''}" data-f="${k}">${l}</button>`).join('')}</div>
@@ -290,10 +291,10 @@ ${ciBox()}<input class="search" id="q" type="search" inputmode="search" placehol
   bindList()}
 function grp(L){const g={};L.forEach(u=>(g[u.b]=g[u.b]||[]).push(u));return g}
 function list(groups,L){if(!L.length)return'<p class="empty">مفيش وحدات هنا</p>';
-  return Object.keys(groups).sort((a,b)=>a.localeCompare(b,'ar',{numeric:true})).map(b=>{const us=groups[b];const d=us.filter(reviewedToday).length;
-    return `<div class="bhead">${esc(bName(b))}<span>${d} من ${us.length} اتراجعت</span></div>`+us.map(u=>{const e=eff(u),x=R[u.id],n=issues(u);
-    return `<button class="urow ${reviewedToday(u)?'rv':''}" data-u="${esc(u.id)}"><div class="unum">${esc(u.u)}<small>${esc(u.a)} م²</small></div><div class="uinfo"><b>${esc(e.c||'بدون اسم')}</b><div class="m">${esc(e.s||'—')} · ${esc(e.k||'—')}</div>
-     <div class="tags"><span class="tag cur">${esc(curStage(u))}</span>${reviewedToday(u)?'<span class="tag ok">✓ اتراجعت</span>':(x&&x.rv?'<span class="tag">آخر مراجعة '+dstr(x.rv)+'</span>':'')}${n?'<span class="tag bad">'+n+' مشكلة</span>':''}${x&&x.ph.length?'<span class="tag">'+x.ph.length+' صورة</span>':''}${u.extra?'<span class="tag">اتضافت</span>':''}${u.dl?'<span class="tag ok">اتسلمت</span>':''}</div></div></button>`}).join('')}).join('')}
+  return Object.keys(groups).sort((a,b)=>a.localeCompare(b,'ar',{numeric:true})).map(b=>{const us=groups[b];const d=us.filter(updToday).length;
+    return `<div class="bhead">${esc(bName(b))}<span>${d} من ${us.length} اتحدّثت</span></div>`+us.map(u=>{const e=eff(u),x=R[u.id],n=issues(u);
+    return `<button class="urow ${updToday(u)?'rv':''}" data-u="${esc(u.id)}"><div class="unum">${esc(u.u)}<small>${esc(u.a)} م²</small></div><div class="uinfo"><b>${esc(e.c||'بدون اسم')}</b><div class="m">${esc(e.s||'—')} · ${esc(e.k||'—')}</div>
+     <div class="tags"><span class="tag cur">${esc(curStage(u))}</span>${updToday(u)?'<span class="tag ok">✓ اتحدّثت'+(x.by?' · '+esc(x.by)+' '+tstr(x.byT||x.t):'')+'</span>':(x&&(x.rv||x.t)?'<span class="tag">آخر تحديث '+dstr(x.rv||x.t)+(x.by?' · '+esc(x.by):'')+'</span>':'')}${n?'<span class="tag bad">'+n+' مشكلة</span>':''}${x&&x.ph.length?'<span class="tag">'+x.ph.length+' صورة</span>':''}${u.extra?'<span class="tag">اتضافت</span>':''}${u.dl?'<span class="tag ok">اتسلمت</span>':''}</div></div></button>`}).join('')}).join('')}
 function bindList(){document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go('unit',b.dataset.u))}
 function dock(h){let d=$('dock');if(!d){d=document.createElement('div');d.id='dock';d.className='dock';document.body.appendChild(d)}d.innerHTML=h}
 
